@@ -2,7 +2,9 @@ By default Solr does consider accented characters to be different to respective 
 
 One way to tackle this issue is to use ```solr.ASCIIFoldingFilterFactory``` filter. This filter replace accented characters with their non-accented characters versions. 
 
-The first step is to define a new ```field-type``` with the filter. This can be done using:
+**First step**:
+
+At first we need to to define a new ```field-type``` with the aforementioned filter. This can be done using commad:
 ```
 curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-type:application/json' --data-binary '{
     "add-field-type" : {
@@ -19,6 +21,8 @@ curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-ty
     }
 }'
 ```
+
+**Second step**:
 
 If the Solr schema was not yet prepared (using the command from README.MD file) the following command can be used to do so:
 ```
@@ -48,5 +52,9 @@ curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-ty
     "replace-field" : { "name": "_text_", "type" : "ascii_string", "multiValued" : true, "indexed" : true, "stored" : false }
 }'
 ```
-In such case however all the data need to be re-indexed (delete all, upload all).
+In such case however all the data need to be re-indexed (delete all, upload all). The data can be deleted using command:
+```
+curl -X POST -H "Content-Type: application/json" "http://localhos:{solr_port}/solr/{core_name}/update?stream.body=<delete><query>*:*</query></delete>&commit=true"
+```
+
 
