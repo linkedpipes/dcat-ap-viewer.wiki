@@ -1,0 +1,52 @@
+By default Solr does consider accented characters to be different to respective non-accented characters, ie. "š" is not same character as "s". Considering these characters to be same may improve user experience as user can search for "cisleniky" as well as "číselníky" and get the intended query result.
+
+One way to tackle this issue is to use ```solr.ASCIIFoldingFilterFactory``` filter. This filter replace accented characters with their non-accented characters versions. 
+
+The first step is to define a new ```field-type``` with the filter. This can be done using:
+```
+curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-type:application/json' --data-binary '{
+    "add-field-type" : {
+        "name" : "ascii_string",
+        "class" : "solr.TextField",
+        "positionIncrementGap" : "100",
+        "analyzer" : {
+            "tokenizer" : { "class" : "solr.StandardTokenizerFactory" },
+            "filters" : [
+                { "class" : "solr.LowerCaseFilterFactory" },
+                { "class" : "solr.ASCIIFoldingFilterFactory" preserveOriginal="false" }
+            ]
+        }
+    }
+}'
+```
+
+If the Solr schema was not yet prepared (using the command from README.MD file) the following command can be used to do so:
+```
+curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-type:application/json' --data-binary '{
+    "add-field" : { "name" : "iri", "type" : "string" , "indexed" : false },
+    "add-field" : { "name" : "modified", "type" : "tdate", "docValues" : true },
+    "add-field" : { "name" : "issued", "type" : "tdate", "docValues" : true },
+    "add-field" : { "name" : "accrualPeriodicity", "type" : "string" },
+    "add-field" : { "name" : "description", "type" : "string" },
+    "add-field" : { "name" : "publisher", "type" : "string" , "indexed" : false },
+    "add-field" : { "name" : "publisherName", "type" : "string" },
+    "add-field" : { "name" : "title", "type" : "string" },
+    "add-field" : { "name" : "format", "type" : "strings", "indexed" : false },
+    "add-field" : { "name" : "formatName", "type" : "strings" },
+    "add-field" : { "name" : "license", "type" : "strings", "indexed" : false },
+    "add-field" : { "name" : "keyword", "type" : "string", "multiValued": true },
+    "replace-field" : { "name": "_text_", "type" : "ascii_string", "multiValued" : true, "indexed" : true, "stored" : false },
+    "add-copy-field" : { "source" : "description", "dest" : "_text_" },
+    "add-copy-field" : { "source" : "title", "dest" : "_text_" },
+    "add-copy-field" : { "source" : "keyword", "dest" : "_text_" }    
+}'
+```
+
+If the Solr schema has already been initialized it can be altered using following command:
+```
+curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-type:application/json' --data-binary '{
+    "replace-field" : { "name": "_text_", "type" : "ascii_string", "multiValued" : true, "indexed" : true, "stored" : false }
+}'
+```
+In such case however all the data need to be re-indexed (delete all, upload all).
+
