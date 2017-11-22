@@ -4,9 +4,10 @@ One way to tackle this issue is to use ```solr.ASCIIFoldingFilterFactory``` filt
 
 **First step**:
 
-At first we need to to define a new ```field-type``` with the aforementioned filter. This can be done using commad:
-```
-curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-type:application/json' --data-binary '{
+At first we need to to define a new ```field-type``` with the aforementioned filter. 
+This can be done using command (adjust Solr port and schema name if necessary):
+```bash
+curl http://localhost:8983/solr/dcat-ap-viewer/schema -X POST -H 'Content-type:application/json' --data-binary '{
     "add-field-type" : {
         "name" : "ascii_string",
         "class" : "solr.TextField",
@@ -24,9 +25,9 @@ curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-ty
 
 **Second step**:
 
-If the Solr schema was not yet prepared (using the command from README.MD file) the following command can be used to do so:
-```
-curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-type:application/json' --data-binary '{
+If the Solr schema was not yet prepared (using the command from README.MD file) the following command can be used to do so (adjust Solr port and schema name if necessary):
+```bash
+curl http://localhost:8983/solr/dcat-ap-viewer/schema -X POST -H 'Content-type:application/json' --data-binary '{
     "add-field" : { "name" : "iri", "type" : "string" , "indexed" : false },
     "add-field" : { "name" : "modified", "type" : "tdate", "docValues" : true },
     "add-field" : { "name" : "issued", "type" : "tdate", "docValues" : true },
@@ -46,15 +47,16 @@ curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-ty
 }'
 ```
 
-If the Solr schema has already been initialized it can be altered using following command:
-```
-curl http://localhost:{solr_port}/solr/{solr_core}/schema -X POST -H 'Content-type:application/json' --data-binary '{
+If the Solr schema has already been initialized it can be altered using following command (adjust Solr port and schema name if necessary):
+```bash
+curl http://localhost:8983/solr/dcat-ap-viewer/schema -X POST -H 'Content-type:application/json' --data-binary '{
     "replace-field" : { "name": "_text_", "type" : "ascii_string", "multiValued" : true, "indexed" : true, "stored" : false }
 }'
 ```
-In such case however all the data need to be re-indexed (delete all, upload all). The data can be deleted using command:
-```
-curl -X POST -H "Content-Type: application/json" "http://localhos:{solr_port}/solr/{core_name}/update?stream.body=<delete><query>*:*</query></delete>&commit=true"
+
+In such case however all the data need to be re-indexed (delete all, upload all). The data can be deleted using command (adjust Solr port and schema name if necessary):
+```bash
+curl -X POST -H "Content-Type: application/json" "http://localhost:8983/solr/dcat-ap-viewer/update?stream.body=<delete><query>*:*</query></delete>&commit=true"
 ```
 
 
