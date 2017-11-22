@@ -16,7 +16,10 @@ curl http://localhost:8983/solr/dcat-ap-viewer/schema -X POST -H 'Content-type:a
             "tokenizer" : { "class" : "solr.StandardTokenizerFactory" },
             "filters" : [
                 { "class" : "solr.LowerCaseFilterFactory" },
-                { "class" : "solr.ASCIIFoldingFilterFactory" preserveOriginal="false" }
+                { 
+                    "class" : "solr.ASCIIFoldingFilterFactory",
+                    "preserveOriginal" : "false" 
+                }
             ]
         }
     }
