@@ -1,11 +1,11 @@
 [dcat-ap-viewer] can utilize [Apache Solr] as one of the main source indexing services used to search for datasets.
 
 ## Provider
-The Solr provider allow [dcat-ap-viewer] to use [Apache Solr] as a data source.
+The Solr provider allows [dcat-ap-viewer] to use [Apache Solr] as a data source.
 
 ### Example
 The example below configures Solr provider to use dcat-ap-viewer core running on localhost.
-The core must contain data for ```cs``` and ```en``` language. If a user make API request without specifying language a default ```cs``` language is used.
+The core must contain data for ```cs``` and ```en``` language. If a user makes API request without specifying language a default ```cs``` language is used.
 ```
     - type: solr
       url: http://localhost:8983/solr/dcat-ap-viewer
@@ -35,7 +35,7 @@ There are two main reasons:
  * User should be able to find a dataset using dataset's name even if the name is in a different language then the UI.
  * Major web search services also allow searching in all languages not only the language of the UI.
 
-A major drawback is a lack of explainability. For example, user may search for ```dum``` and get a dataset about housing. 
+A major drawback is a lack of explainability. For example, a user may search for ```dum``` and get a dataset about housing. 
 While this result is correct it may not be clear without the knowledge of both languages. As of now, we have no solution for this issue and we may need to address it in the future.
 
 ### Multilingual search
