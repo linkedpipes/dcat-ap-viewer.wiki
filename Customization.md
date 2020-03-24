@@ -1,21 +1,17 @@
-## Custom footer
-Set option ```footer_file_path``` in your configuration file to path to file with the footer component. The path is relative to the project root. For example the setting may look like this:
-```
-# Path to custom footer, see wiki page.
-footer_file_path = custom-footer.jsx
-```
+In order to allow for customization [dcat-ap-viewer] use profiles. The core repository provides implementation of two basic profiles ```NKOD``` and ```LKOD```. The ```NKOD``` is designed to be used by the Czech National Open Data Portal. The ```LKOD``` is designed to be used as a basic template for local catalogues. 
 
-Now we need to create the footer file. If you use the example setting create ```custom-footer.jsx``` file in the project root. The file must contain export React component named ```Footer```. 
+Using a profile is the recommended way how to introduce customization into the [dcat-ap-viewer].
 
-A footer with TODO text can be defined as:
-```
-import React from "react";
+## Introduction into profiles
+The idea behind profile can is similar to the "smart/dump components" (Container/Presentational Components). The core provides Container while the profile implements Presentational. While this is not true all the time, the intention is to provide all basic data and functionality in the core and leave details and user-interface to profile.
 
-export const Footer = () => (
-    <footer>
-        TODO
-    </footer>
-);
-```
-The file use React and JSX. If you plan to use pure HTML just change ```class``` property to ```className``` property and put your HTML instead of the TODO and it should work just fine
+## Recommended practices for profile development
+If there is a chance that a given component may need to be replaced in a different profile, then we recommend not importin it directly but instead use ```register``` and ```getRegisteredElement``` functions to get the component. This allows other profile to substitute components by including different files.
 
+### Fetching labels
+Use a custom function that is called from ```componentDidMount``` and ```componentDidUpdate```.
+
+### Internationalization
+You can specify your own [translation files](../Internationalization) in your profile. The values in those files override values in the ```client``` directory.
+
+[dcat-ap-viewer]: <https://github.com/linkedpipes/dcat-ap-viewer>
