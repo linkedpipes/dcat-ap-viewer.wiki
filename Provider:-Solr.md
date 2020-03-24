@@ -4,7 +4,7 @@
 The Solr provider allow [dcat-ap-viewer] to use [Apache Solr] as a data source.
 
 ### Example
-The example below configures [Apache Solr] provider to use dcat-ap-viewer core running on localhost.
+The example below configures Solr provider to use dcat-ap-viewer core running on localhost.
 The core must contain data for ```cs``` and ```en``` language. If a user make API request without specifying language a default ```cs``` language is used.
 ```
     - type: solr
@@ -17,7 +17,7 @@ The core must contain data for ```cs``` and ```en``` language. If a user make AP
 
 
 ### Configuration
-* _url_ - URL of Solr endpoint with the name of the core included.
+* _url_ - URL of [Apache Solr] endpoint with the name of the core included.
 * _default-language_ - Default language to use when user request does not specify any.
 * _languages_ - list of all languages stored in [Apache Solr].
 
