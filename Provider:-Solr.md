@@ -1,6 +1,34 @@
 [dcat-ap-viewer] can utilize [Apache Solr] as one of the main source indexing services used to search for datasets.
 
-## Requirements
+## Provider
+The Solr provider allow [dcat-ap-viewer] to use [Apache Solr] as a data source.
+
+### Example
+The example below configures [Apache Solr] provider to use dcat-ap-viewer core running on localhost.
+The core must contain data for ```cs``` and ```en``` language. If a user make API request without specifying language a default ```cs``` language is used.
+```
+    - type: solr
+      url: http://localhost:8983/solr/dcat-ap-viewer
+      default-language: cs
+      languages:
+        - cs
+        - en
+```
+
+
+### Configuration
+* _url_ - URL of Solr endpoint with the name of the core included.
+* _default-language_ - Default language to use when user request does not specify any.
+* _languages_ - list of all languages stored in [Apache Solr].
+
+### Implemented methods
+* _v1-info_
+* _v2-dataset-list_
+* _v2-dataset-facet_
+* _v2-dataset-typeahead_
+* _v2-publisher-list_
+
+## Solr schema
 We decided that we want every search to use all languages at once, but show the results in the language of UI.
 There are two main reasons:
  * We do not plan to use machine translation, so most of the languages will not have labels/description in all languages.
@@ -10,7 +38,7 @@ There are two main reasons:
 A major drawback is a lack of explainability. For example, user may search for ```dum``` and get a dataset about housing. 
 While this result is correct it may not be clear without the knowledge of both languages. As of now, we have no solution for this issue and we may need to address it in the future.
 
-## Multilingual search
+### Multilingual search
 As [dcat-ap-viewer] supports multiple languages, we to use need multilingual search in [Apache Solr].
 [Solr in action](https://www.amazon.com/Solr-Action-Trey-Grainger/dp/1617291021) mentions three main approaches that can be used:
 * using separate fields
