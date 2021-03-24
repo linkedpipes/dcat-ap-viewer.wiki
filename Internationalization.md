@@ -33,42 +33,47 @@ What is the most compelling part of [react-i18next] is the [babel-plugin-i18next
 
 Another issue is, that we need to know all the translation of URLs up-front so we can decide about the language. This would require custom implementation on top of the [react-i18next].
 
-
 ## Our solution
 For the above reasons, we decided to go with a custom implementation of translation inspired by the [react-i18next]. That support not only static content but also dynamic content and URLs.
 
 ### Static content
-
-We adopt the use of ```t``` function from [react-i18next] in order to be compatible with [i18next].
-The ```t``` function and the current language are managed by the ```language``` module with custom actions and reducer.
+We adopt the use of ```t``` function from [react-i18next] in order to be compatible with [i18next]. 
 
 ### Dynamic content translation
-We use function ```tLabel``` to get a label for IRI. The ```labels``` module responsible for the ```tLabel``` function provide the ability to request fetch of IRI's label. If a label is already available it is not fetched.
-The module also watches for all incoming data (actions) with the ```jsonld``` property and extract all labels automatically.
-
-The recommended practice is to request labels before they are needed:
-```
-componentDidMount() {
-  this.props.fetchLabels(this.props.keywords.map(item => item.iri))
-}
-```
+The ```tLiteral``` can be used to select value form a language string. For resource labels ```selectLabel``` function should be used. This function is returned by ```useLabelApi``` hook. The label API monitor loaded JSON resources for labels, but is also able to make a fetch request to obtain missing labels.
 
 ### URL translation
-As [dcat-ap-viewer] is a Single Page Application (SPA) we need to be able to associate URL path with a given view on the client-side, in order to select view and determine a language. For this reason, we need to have all URL paths in all Languages available at the start of the client application. 
+The ```tUrl``` function can be used to get URL in given language together with provided query arguments.
 
 ### Translation files
-The translation is stored in JSON files named using the following pattern ```translation*.json```. The translation files can be located anywhere in the client and profile directories.
-Those files must be of following format
+The translation of static content and URL string must be provided as a part of a component registration using the ```register``` function. It is recommended to create separate translation file per-view, with following structure:
 ```
 {
-  "${language}": {
-    "url:" {},
-    "query": {},
-    "string": {}
-  }
+  "${language}": { }
 }
 ```
-Content of those files is extracted and included in the code (in case of ```url``` and ```query``` section) and server on demand (in case of ```string``` section).
+import it into the component code:
+```
+import translations from "./publisher-list.json";
+```
+and use when registering the component:
+```
+register({
+  "url": "/publishers",
+  "name": "publishers-list.view",
+  "view": PublisherList,
+  "navigation": {
+    "cs": {
+      "/publishers": "/poskytovatelé",
+    },
+    "en": {
+      "/publishers": "/publishers",
+    },
+  },
+  "translations": translations,
+});
+```
+From the example we can see that the navigation translation map is part of the component code. 
 
 ## Limitations
 We do not support the translation of keywords as it is not supported by DCAT-AP.
