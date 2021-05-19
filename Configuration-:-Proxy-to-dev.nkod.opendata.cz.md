@@ -3,7 +3,7 @@ Below is a configuration that can be used to run dcat-ap-viewer with [dev.nkod.o
 dcat-ap-viewer:
   version: 2
   port: 8030
-  server-static-content: true
+  serve-static-content: true
   providers:
     - type: proxy
       url: http://dev.nkod.opendata.cz
