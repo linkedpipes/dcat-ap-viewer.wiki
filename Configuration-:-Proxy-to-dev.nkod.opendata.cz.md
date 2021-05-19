@@ -11,11 +11,11 @@ dcat-ap-viewer:
     profiles:
       - profile-lkod
       - profile-nkod
-    default-language: "cs"
     page-title-default: "Catalog"
     page-title-prefix: ""
     page-title-suffix: ""
     dereference-url-prefix: "https://dev.nkod.opendata.cz/describe/?uri="
     dcat-ap-forms-url: "https://dev.nkod.opendata.cz/formulář/"
+    default-language: "cs"
 ```
 This example employs [Proxy Provider](./Provider:-Proxy).
