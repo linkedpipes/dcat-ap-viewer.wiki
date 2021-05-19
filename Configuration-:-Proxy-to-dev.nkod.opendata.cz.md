@@ -1,6 +1,4 @@
-Bellow is a configuration that can be used to run dcat-ap-viewer with [dev.nkod.opendata.cz](http://dev.nkod.opendata.cz) as a data source.
-It can be used to run instance locally and develop the UI.
-
+Below is a configuration that can be used to run dcat-ap-viewer with [dev.nkod.opendata.cz](http://dev.nkod.opendata.cz) as a data source.
 ```
 dcat-ap-viewer:
   version: 2
