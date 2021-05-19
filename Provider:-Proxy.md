@@ -1,4 +1,4 @@
-[dcat-ap-viewer] can utilize another instance of [dcat-ap-viewer] as a data source. This allow developers to run local instance and develop the UI with data from another instance. This make the development environment closer to the production one. 
+[dcat-ap-viewer] can utilize another instance of [dcat-ap-viewer] as a data source. This allows developers to run local instance and develop the UI with data from another instance. As a result the development environment is closer to the production one.
 
 ## Provider
 The easiest option how to use data from another instance is to use proxy-provider. 
