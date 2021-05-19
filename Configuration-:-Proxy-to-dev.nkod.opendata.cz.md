@@ -18,3 +18,4 @@ dcat-ap-viewer:
     dereference-url-prefix: "https://dev.nkod.opendata.cz/describe/?uri="
     dcat-ap-forms-url: "https://dev.nkod.opendata.cz/formulář/"
 ```
+This example employs the [Proxy Provider](./Provider:-Proxy).
