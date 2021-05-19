@@ -3,6 +3,7 @@ As of now, the following providers are supported:
 * [Solr provider]
 * [CouchDB provider]
 * [SPARQL endpoint provider]
+* [Proxy provider]
 
 The providers together provide implementations of the following methods:
 * _v1-info_
@@ -47,3 +48,4 @@ In this example, three providers are used: [solr provider], [couchdb provider] a
 [Solr provider]: <./Provider:-Solr>
 [CouchDB provider]: <./Provider:-CouchDB>
 [SPARQL endpoint provider]: <./Provider:-SPARQL-Endpoint>
+[Proxy provider]: <./Provider: Proxy>
